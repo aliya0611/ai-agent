@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">💻</span>
+        <div>
+          <h1>Laptop Advisor</h1>
+          <p class="subtitle">Simple, honest help picking a laptop</p>
+        </div>
+      </div>
+      <button id="start-over-btn" class="btn-secondary" type="button">Start over</button>
+    </header>
+
+    <div class="sample-banner" id="sample-banner">
+      <strong>Sample Data Mode:</strong> Showing 25 fake sample laptops from <code>laptops.csv</code>. You can replace them with real ones anytime.
+    </div>
+
+    <main class="main-content">
+      <section class="chat-panel" aria-label="Laptop Advisor Chat">
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+        <div id="quick-replies" class="quick-replies" aria-label="Tap options"></div>
+
+        <form id="chat-form" class="chat-input-bar hidden">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Type naturally (English or Hinglish), or tap a button above..."
+            autocomplete="off"
+          />
+          <button id="send-btn" type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+
+      <section id="results-panel" class="results-panel hidden" aria-label="Recommendations">
+        <div id="defaults-banner" class="defaults-banner hidden"></div>
+
+        <div class="slider-card">
+          <div class="slider-header">
+            <label for="budget-slider"><strong>Adjust your budget</strong></label>
+            <span id="budget-slider-value" class="budget-pill">₹50,000</span>
+          </div>
+          <input
+            id="budget-slider"
+            type="range"
+            min="15000"
+            max="175000"
+            step="2500"
+            value="50000"
+          />
+          <div class="slider-scale">
+            <span>₹15,000</span>
+            <span>₹1,75,000</span>
+          </div>
+        </div>
+
+        <div id="blocked-box" class="blocked-box hidden"></div>
+
+        <div id="within-budget-section">
+          <div class="section-heading">
+            <h2>Within your budget</h2>
+            <span id="within-count" class="count-badge"></span>
+          </div>
+          <div id="top3-cards" class="cards-grid"></div>
+        </div>
+
+        <div id="extra-budget-section" class="extra-budget-section hidden">
+          <div class="section-heading">
+            <h2>Costs extra — what more money gets you</h2>
+            <span class="extra-badge">Above your budget</span>
+          </div>
+          <p class="section-note">
+            These laptops meet all your other needs, but cost more than your current budget:
+          </p>
+          <div id="extra-cards" class="cards-grid"></div>
+        </div>
+
+        <div class="why-not-card">
+          <h2>Why not this one?</h2>
+          <p class="section-note">
+            Pick any other laptop to see which rule rejected it or why it ranked lower.
+          </p>
+          <select id="why-not-select" class="why-not-select">
+            <option value="">Choose a laptop...</option>
+          </select>
+          <div id="why-not-output" class="why-not-output hidden"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
