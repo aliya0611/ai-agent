@@ -1,0 +1,13 @@
+{
+  "name": "laptop-advisor",
+  "version": "1.0.0",
+  "description": "Rule-based AI Laptop Advisor web app for non-technical users",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/rules.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
